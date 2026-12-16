@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion Learning Portal</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<script>
+  /* Legacy browser check (ES5 only). Internet Explorer cannot run the portal's
+     modern JavaScript or the Web Speech API, so it is sent to the plain pages. */
+  (function () {
+    var legacy = !!document.documentMode || !window.Promise || !Array.prototype.find;
+    if (legacy) { window.LEGACY_BROWSER = true; document.documentElement.className += ' legacy-mode'; }
+  })();
+</script>
+</head>
+<body>
+<div id="legacy" class="legacy" hidden>
+  <h1>Promotion Learning Portal</h1>
+  <p>This browser (for example Internet Explorer) does not support the features the full portal needs, such as
+  browser text-to-speech, quizzes and saved progress.</p>
+  <p><strong>Please open this file in Google Chrome or Microsoft Edge.</strong></p>
+  <p>Meanwhile you can read the notes in the <a href="content/static/index.html">simple view</a>. Pre-recorded MP3 audio,
+  if present in the audio folder, plays there with the browser's built-in audio player.</p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <button class="btn-ico menu-btn" id="menuBtn" aria-label="Open document list" title="Documents">&#9776;</button>
+  <a class="brand" href="#/home">
+    <span class="brand-mark" aria-hidden="true">&#9670;</span>
+    <span class="brand-text"><strong>Promotion Learning Portal</strong><small>Banking study, audio and practice</small></span>
+  </a>
+  <form class="search" id="searchForm" role="search" autocomplete="off">
+    <input type="search" id="searchInput" placeholder="Search notes, questions, flashcards" aria-label="Search everything">
+  </form>
+  <div class="top-actions">
+    <button class="btn-ico" id="fontDown" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+    <button class="btn-ico" id="fontUp" title="Larger text" aria-label="Larger text">A+</button>
+    <a class="btn-ico" href="#/settings" title="Settings" aria-label="Settings">&#9881;</a>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Subject areas"></nav>
+<div class="layout">
+  <aside class="sidenav" id="sidenav" aria-label="Documents in this area"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="pl-now">
+    <span class="pl-label">Now reading</span>
+    <span class="pl-title" id="plTitle"></span>
+    <span class="pl-sec" id="plSec"></span>
+  </div>
+  <div class="pl-controls">
+    <button class="pbtn" id="plPrev" title="Previous section" aria-label="Previous section">&#9198;</button>
+    <button class="pbtn pbtn-main" id="plPlay" title="Play or pause" aria-label="Play or pause">&#9654;</button>
+    <button class="pbtn" id="plStop" title="Stop" aria-label="Stop">&#9632;</button>
+    <button class="pbtn" id="plNext" title="Next section" aria-label="Next section">&#9197;</button>
+  </div>
+  <div class="pl-opts">
+    <label>Speed
+      <select id="plRate">
+        <option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option><option value="2">2x</option>
+      </select>
+    </label>
+    <label class="pl-voice-wrap">Voice <select id="plVoice"></select></label>
+    <label class="pl-follow"><input type="checkbox" id="plFollow" checked> Follow text</label>
+    <button class="btn-ico" id="plClose" title="Close player" aria-label="Close player">&times;</button>
+  </div>
+  <div class="pl-progress"><div id="plBar"></div></div>
+  <audio id="plAudio" preload="none"></audio>
+</div>
+
+<div class="para-tools" id="paraTools" hidden>
+  <button data-act="play" title="Listen from here">&#9654;</button>
+  <button data-act="mark" title="Bookmark this paragraph">&#9733;</button>
+  <button data-act="hl" title="Highlight">&#9998;</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="content/bundle.js"></script>
+<script>
+  if (window.LEGACY_BROWSER) {
+    document.getElementById('legacy').hidden = false;
+    document.getElementById('legacy').style.display = 'block';
+  }
+</script>
+<script src="assets/js/md.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/flashcards.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
